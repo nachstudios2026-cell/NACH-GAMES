@@ -1,14 +1,762 @@
 {
-  "version": "1.0.0",
+  "version": "2.0.0",
   "language": "ar",
   "games": [
-    {"id":"xo","title":"إكس أو","category":"puzzle","type":"local","license":"original"},
-    {"id":"memory","title":"اختبار الذاكرة","category":"puzzle","type":"local","license":"original"},
-    {"id":"reaction","title":"سرعة الاستجابة","category":"action","type":"local","license":"original"},
-    {"id":"2048","title":"2048","category":"puzzle","type":"local","license":"original"},
-    {"id":"penalty","title":"ركلة الجزاء","category":"arcade","type":"local","license":"original"},
-    {"id":"crazy","title":"CrazyGames","category":"external","type":"link","url":"https://www.crazygames.com/"},
-    {"id":"itch","title":"itch.io","category":"external","type":"link","url":"https://itch.io/games"},
-    {"id":"y8","title":"Y8 Games","category":"external","type":"link","url":"https://www.y8.com/"}
+    {
+      "id": "xo",
+      "title": "إكس أو",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "memory",
+      "title": "اختبار الذاكرة",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "reaction",
+      "title": "سرعة الاستجابة",
+      "category": "action",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "2048",
+      "title": "2048",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "penalty",
+      "title": "ركلة الجزاء",
+      "category": "arcade",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "crazy",
+      "title": "CrazyGames",
+      "category": "external",
+      "type": "link",
+      "url": "https://www.crazygames.com/"
+    },
+    {
+      "id": "itch",
+      "title": "itch.io",
+      "category": "external",
+      "type": "link",
+      "url": "https://itch.io/games"
+    },
+    {
+      "id": "y8",
+      "title": "Y8 Games",
+      "category": "external",
+      "type": "link",
+      "url": "https://www.y8.com/"
+    },
+    {
+      "id": "mini-math-1",
+      "title": "الحساب السريع 01",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-math-2",
+      "title": "الحساب السريع 02",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-math-3",
+      "title": "الحساب السريع 03",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-math-4",
+      "title": "الحساب السريع 04",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-math-5",
+      "title": "الحساب السريع 05",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-math-6",
+      "title": "الحساب السريع 06",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-math-7",
+      "title": "الحساب السريع 07",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-math-8",
+      "title": "الحساب السريع 08",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-math-9",
+      "title": "الحساب السريع 09",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-math-10",
+      "title": "الحساب السريع 10",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-memory-1",
+      "title": "ذاكرة الرموز 01",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-memory-2",
+      "title": "ذاكرة الرموز 02",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-memory-3",
+      "title": "ذاكرة الرموز 03",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-memory-4",
+      "title": "ذاكرة الرموز 04",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-memory-5",
+      "title": "ذاكرة الرموز 05",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-memory-6",
+      "title": "ذاكرة الرموز 06",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-memory-7",
+      "title": "ذاكرة الرموز 07",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-memory-8",
+      "title": "ذاكرة الرموز 08",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-memory-9",
+      "title": "ذاكرة الرموز 09",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-memory-10",
+      "title": "ذاكرة الرموز 10",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-color-1",
+      "title": "تحدي الألوان 01",
+      "category": "action",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-color-2",
+      "title": "تحدي الألوان 02",
+      "category": "action",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-color-3",
+      "title": "تحدي الألوان 03",
+      "category": "action",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-color-4",
+      "title": "تحدي الألوان 04",
+      "category": "action",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-color-5",
+      "title": "تحدي الألوان 05",
+      "category": "action",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-color-6",
+      "title": "تحدي الألوان 06",
+      "category": "action",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-color-7",
+      "title": "تحدي الألوان 07",
+      "category": "action",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-color-8",
+      "title": "تحدي الألوان 08",
+      "category": "action",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-color-9",
+      "title": "تحدي الألوان 09",
+      "category": "action",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-color-10",
+      "title": "تحدي الألوان 10",
+      "category": "action",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-order-1",
+      "title": "ترتيب الأرقام 01",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-order-2",
+      "title": "ترتيب الأرقام 02",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-order-3",
+      "title": "ترتيب الأرقام 03",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-order-4",
+      "title": "ترتيب الأرقام 04",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-order-5",
+      "title": "ترتيب الأرقام 05",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-order-6",
+      "title": "ترتيب الأرقام 06",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-order-7",
+      "title": "ترتيب الأرقام 07",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-order-8",
+      "title": "ترتيب الأرقام 08",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-order-9",
+      "title": "ترتيب الأرقام 09",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-order-10",
+      "title": "ترتيب الأرقام 10",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-word-1",
+      "title": "الكلمة المختلطة 01",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-word-2",
+      "title": "الكلمة المختلطة 02",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-word-3",
+      "title": "الكلمة المختلطة 03",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-word-4",
+      "title": "الكلمة المختلطة 04",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-word-5",
+      "title": "الكلمة المختلطة 05",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-word-6",
+      "title": "الكلمة المختلطة 06",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-word-7",
+      "title": "الكلمة المختلطة 07",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-word-8",
+      "title": "الكلمة المختلطة 08",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-word-9",
+      "title": "الكلمة المختلطة 09",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-word-10",
+      "title": "الكلمة المختلطة 10",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-direction-1",
+      "title": "اتجاه السهم 01",
+      "category": "action",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-direction-2",
+      "title": "اتجاه السهم 02",
+      "category": "action",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-direction-3",
+      "title": "اتجاه السهم 03",
+      "category": "action",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-direction-4",
+      "title": "اتجاه السهم 04",
+      "category": "action",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-direction-5",
+      "title": "اتجاه السهم 05",
+      "category": "action",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-direction-6",
+      "title": "اتجاه السهم 06",
+      "category": "action",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-direction-7",
+      "title": "اتجاه السهم 07",
+      "category": "action",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-direction-8",
+      "title": "اتجاه السهم 08",
+      "category": "action",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-direction-9",
+      "title": "اتجاه السهم 09",
+      "category": "action",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-direction-10",
+      "title": "اتجاه السهم 10",
+      "category": "action",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-odd-1",
+      "title": "اكتشف المختلف 01",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-odd-2",
+      "title": "اكتشف المختلف 02",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-odd-3",
+      "title": "اكتشف المختلف 03",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-odd-4",
+      "title": "اكتشف المختلف 04",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-odd-5",
+      "title": "اكتشف المختلف 05",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-odd-6",
+      "title": "اكتشف المختلف 06",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-odd-7",
+      "title": "اكتشف المختلف 07",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-odd-8",
+      "title": "اكتشف المختلف 08",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-odd-9",
+      "title": "اكتشف المختلف 09",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-odd-10",
+      "title": "اكتشف المختلف 10",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-guess-1",
+      "title": "خمن الرقم 01",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-guess-2",
+      "title": "خمن الرقم 02",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-guess-3",
+      "title": "خمن الرقم 03",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-guess-4",
+      "title": "خمن الرقم 04",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-guess-5",
+      "title": "خمن الرقم 05",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-guess-6",
+      "title": "خمن الرقم 06",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-guess-7",
+      "title": "خمن الرقم 07",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-guess-8",
+      "title": "خمن الرقم 08",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-guess-9",
+      "title": "خمن الرقم 09",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-guess-10",
+      "title": "خمن الرقم 10",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-pattern-1",
+      "title": "أكمل النمط 01",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-pattern-2",
+      "title": "أكمل النمط 02",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-pattern-3",
+      "title": "أكمل النمط 03",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-pattern-4",
+      "title": "أكمل النمط 04",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-pattern-5",
+      "title": "أكمل النمط 05",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-pattern-6",
+      "title": "أكمل النمط 06",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-pattern-7",
+      "title": "أكمل النمط 07",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-pattern-8",
+      "title": "أكمل النمط 08",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-pattern-9",
+      "title": "أكمل النمط 09",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-pattern-10",
+      "title": "أكمل النمط 10",
+      "category": "puzzle",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-reaction-1",
+      "title": "اختبار التركيز 01",
+      "category": "action",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-reaction-2",
+      "title": "اختبار التركيز 02",
+      "category": "action",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-reaction-3",
+      "title": "اختبار التركيز 03",
+      "category": "action",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-reaction-4",
+      "title": "اختبار التركيز 04",
+      "category": "action",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-reaction-5",
+      "title": "اختبار التركيز 05",
+      "category": "action",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-reaction-6",
+      "title": "اختبار التركيز 06",
+      "category": "action",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-reaction-7",
+      "title": "اختبار التركيز 07",
+      "category": "action",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-reaction-8",
+      "title": "اختبار التركيز 08",
+      "category": "action",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-reaction-9",
+      "title": "اختبار التركيز 09",
+      "category": "action",
+      "type": "local",
+      "license": "original"
+    },
+    {
+      "id": "mini-reaction-10",
+      "title": "اختبار التركيز 10",
+      "category": "action",
+      "type": "local",
+      "license": "original"
+    }
   ]
 }
