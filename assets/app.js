@@ -13,12 +13,25 @@
     {id:"y8",title:"Y8 Games",category:"external",tag:"خارجي",emoji:"🏆",cover:"external",description:"مكتبة ألعاب متصفح متنوعة على الموقع الرسمي.",type:"external",url:"https://www.y8.com/"}
   ];
   let filter="all", query="", favorites=loadFavs(), activeGame=null, cleanup=null;
+  function loadHostedGames(){
+    fetch("games/hosted.json").then(r=>{if(!r.ok)throw new Error("catalog");return r.json()}).then(data=>{
+      (data.games||[]).forEach(g=>{
+        if(!g||!g.id||!g.title||!g.embedUrl||!g.site) return;
+        try{
+          const embed=new URL(g.embedUrl), page=new URL(g.url||g.embedUrl);
+          if(embed.protocol!=="https:"||page.protocol!=="https:"||games.some(x=>x.id===g.id)) return;
+          games.push({id:String(g.id).replace(/[^a-z0-9_-]/gi,"").slice(0,40),title:String(g.title).slice(0,70),category:["puzzle","arcade","action"].includes(g.category)?g.category:"external",tag:"مستضافة",emoji:"🎮",cover:"external",description:String(g.description||"لعبة خارجية قابلة للتضمين.").slice(0,180),type:"embed",site:String(g.site).slice(0,60),url:page.href,embedUrl:embed.href});
+        }catch{}
+      });
+      render();
+    }).catch(()=>{});
+  }
   function loadFavs(){try{return JSON.parse(localStorage.getItem("nach-games-favs")||"[]")}catch{return []}}
   function saveFavs(){try{localStorage.setItem("nach-games-favs",JSON.stringify(favorites))}catch{}}
   function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
   function render(){
     const list=games.filter(g=>(filter==="all"|| (filter==="favorites"?favorites.includes(g.id):g.category===filter)) && (g.title+" "+g.description+" "+g.tag).toLowerCase().includes(query.toLowerCase()));
-    grid.innerHTML=list.map(g=>`<article class="game-card"><div class="game-cover cover-${g.cover}"><span class="cover-emoji">${g.emoji}</span><span class="cover-code">NACH / ${g.id.toUpperCase()}</span></div><div class="game-info"><div class="game-topline"><h3>${escapeHTML(g.title)}</h3><span class="game-tag">${escapeHTML(g.tag)}</span></div><p>${escapeHTML(g.description)}</p><div class="game-bottom"><button class="play-btn" data-play="${g.id}">${g.type==="external"?"افتح اللعبة ↗":"العب الآن ←"}</button><button class="fav-btn ${favorites.includes(g.id)?"saved":""}" data-fav="${g.id}" aria-label="إضافة إلى المفضلة">${favorites.includes(g.id)?"♥":"♡"}</button></div></div></article>`).join("");
+    grid.innerHTML=list.map(g=>`<article class="game-card"><div class="game-cover cover-${g.cover}"><span class="cover-emoji">${g.emoji}</span><span class="cover-code">NACH / ${g.id.toUpperCase()}</span></div><div class="game-info"><div class="game-topline"><h3>${escapeHTML(g.title)}</h3><span class="game-tag">${escapeHTML(g.tag)}</span></div><p>${escapeHTML(g.description)}</p><div class="game-bottom"><button class="play-btn" data-play="${g.id}">${g.type==="external"?"افتح الموقع ↗":g.type==="embed"?"العب داخل الموقع ←":"العب الآن ←"}</button><button class="fav-btn ${favorites.includes(g.id)?"saved":""}" data-fav="${g.id}" aria-label="إضافة إلى المفضلة">${favorites.includes(g.id)?"♥":"♡"}</button></div></div></article>`).join("");
     $("#emptyState").hidden=list.length>0;
   }
   function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove("show"),2200)}
@@ -29,11 +42,11 @@
   $("#menuBtn").addEventListener("click",()=>$(".main-nav").classList.toggle("show"));
   $(".main-nav").addEventListener("click",()=>$(".main-nav").classList.remove("show"));
   $("#year").textContent=new Date().getFullYear();
-  function openModal(game){activeGame=game;$("#gameTitle").textContent=game.title;modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";$("#restartGame").style.display=game.type==="external"?"none":""}
+  function openModal(game){activeGame=game;$("#gameTitle").textContent=game.title;modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";$("#restartGame").style.display=(game.type==="external"||game.type==="embed")?"none":""}
   function closeModal(){modal.classList.remove("open");modal.setAttribute("aria-hidden","true");document.body.style.overflow="";if(cleanup){cleanup();cleanup=null}stage.innerHTML="";activeGame=null}
   $("#closeGame").addEventListener("click",closeModal);modal.addEventListener("click",e=>{if(e.target.dataset.close)closeModal()});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modal.classList.contains("open"))closeModal()});
   $("#restartGame").addEventListener("click",()=>{if(activeGame)startGame(activeGame.id)});
-  function launch(id){const game=games.find(g=>g.id===id);if(!game)return;if(game.type==="external"){window.open(game.url,"_blank","noopener,noreferrer");return}openModal(game);startGame(id)}
+  function launch(id){const game=games.find(g=>g.id===id);if(!game)return;if(game.type==="external"){window.open(game.url,"_blank","noopener,noreferrer");return}if(game.type==="embed"){openModal(game);stage.innerHTML='<div class="embed-shell"><div class="embed-note">اللعبة مقدمة من '+escapeHTML(game.site)+' — إذا لم تظهر، فقد يمنع الموقع تشغيلها داخل صفحات أخرى.</div><iframe class="hosted-game-frame" src="'+escapeHTML(game.embedUrl)+'" title="'+escapeHTML(game.title)+'" sandbox="allow-scripts allow-forms allow-pointer-lock allow-popups" allow="fullscreen; gamepad; autoplay" allowfullscreen referrerpolicy="no-referrer"></iframe><a class="embed-fallback" href="'+escapeHTML(game.url)+'" target="_blank" rel="noopener noreferrer">فتح اللعبة على موقعها الأصلي ↗</a></div>';return}openModal(game);startGame(id)}
   function message(text){const p=document.createElement("p");p.className="game-message";p.textContent=text;stage.append(p)}
   function startGame(id){if(cleanup){cleanup();cleanup=null}stage.innerHTML="";if(id==="xo")startXO();if(id==="memory")startMemory();if(id==="reaction")startReaction();if(id==="2048")start2048();if(id==="penalty")startPenalty()}
   function startXO(){
@@ -64,4 +77,5 @@
     let goals=0,shots=0;stage.innerHTML='<div style="text-align:center"><p class="game-message" id="penStats">الأهداف: 0 / 0</p><div class="penalty-area"><span class="goalkeeper" id="keeper">🧤</span><span class="ball" id="ball">⚽</span></div><p class="game-message">اختر جهة التسديد</p><div class="kick-options"><button data-dir="left">يسار</button><button data-dir="center">الوسط</button><button data-dir="right">يمين</button></div><p class="game-message" id="penMsg">هل تستطيع خداع الحارس؟</p></div>';const keeper=$("#keeper"),ball=$("#ball"),stats=$("#penStats"),msg=$("#penMsg");stage.querySelectorAll("[data-dir]").forEach(btn=>btn.addEventListener("click",()=>{if(shots>=10)return;shots++;const dir=btn.dataset.dir,save=["left","center","right"][Math.floor(Math.random()*3)];keeper.textContent=save===dir?"🧤":"🙆";ball.style.transform=`translate(${dir==="left"?"-105px":dir==="right"?"105px":"0"},-135px)`;if(save!==dir){goals++;msg.textContent="هدف رائع! ⚽"}else msg.textContent="تصدى الحارس! جرّب مجدداً.";stats.textContent=`الأهداف: ${goals} / ${shots}`;if(shots===10)msg.textContent+=` انتهى التحدي! نتيجتك ${goals}/10.`;setTimeout(()=>{ball.style.transform="";keeper.textContent="🧤"},550)}));
   }
   render();
+  loadHostedGames();
 })();
