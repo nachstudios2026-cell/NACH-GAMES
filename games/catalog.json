@@ -1,0 +1,14 @@
+{
+  "version": "1.0.0",
+  "language": "ar",
+  "games": [
+    {"id":"xo","title":"إكس أو","category":"puzzle","type":"local","license":"original"},
+    {"id":"memory","title":"اختبار الذاكرة","category":"puzzle","type":"local","license":"original"},
+    {"id":"reaction","title":"سرعة الاستجابة","category":"action","type":"local","license":"original"},
+    {"id":"2048","title":"2048","category":"puzzle","type":"local","license":"original"},
+    {"id":"penalty","title":"ركلة الجزاء","category":"arcade","type":"local","license":"original"},
+    {"id":"crazy","title":"CrazyGames","category":"external","type":"link","url":"https://www.crazygames.com/"},
+    {"id":"itch","title":"itch.io","category":"external","type":"link","url":"https://itch.io/games"},
+    {"id":"y8","title":"Y8 Games","category":"external","type":"link","url":"https://www.y8.com/"}
+  ]
+}
