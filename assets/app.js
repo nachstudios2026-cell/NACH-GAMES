@@ -78,7 +78,6 @@
   function startPenalty(){
     let goals=0,shots=0;stage.innerHTML='<div style="text-align:center"><p class="game-message" id="penStats">الأهداف: 0 / 0</p><div class="penalty-area"><span class="goalkeeper" id="keeper">🧤</span><span class="ball" id="ball">⚽</span></div><p class="game-message">اختر جهة التسديد</p><div class="kick-options"><button data-dir="left">يسار</button><button data-dir="center">الوسط</button><button data-dir="right">يمين</button></div><p class="game-message" id="penMsg">هل تستطيع خداع الحارس؟</p></div>';const keeper=$("#keeper"),ball=$("#ball"),stats=$("#penStats"),msg=$("#penMsg");stage.querySelectorAll("[data-dir]").forEach(btn=>btn.addEventListener("click",()=>{if(shots>=10)return;shots++;const dir=btn.dataset.dir,save=["left","center","right"][Math.floor(Math.random()*3)];keeper.textContent=save===dir?"🧤":"🙆";ball.style.transform=`translate(${dir==="left"?"-105px":dir==="right"?"105px":"0"},-135px)`;if(save!==dir){goals++;msg.textContent="هدف رائع! ⚽"}else msg.textContent="تصدى الحارس! جرّب مجدداً.";stats.textContent=`الأهداف: ${goals} / ${shots}`;if(shots===10)msg.textContent+=` انتهى التحدي! نتيجتك ${goals}/10.`;setTimeout(()=>{ball.style.transform="";keeper.textContent="🧤"},550)}));
   }
-  addMiniGames();
   render();
   loadHostedGames();
 })();
