@@ -1,5 +1,5 @@
 {
-  "version": "2.0.0",
+  "version": "2.1.0",
   "language": "ar",
   "games": [
     {
@@ -36,27 +36,6 @@
       "category": "arcade",
       "type": "local",
       "license": "original"
-    },
-    {
-      "id": "crazy",
-      "title": "CrazyGames",
-      "category": "external",
-      "type": "link",
-      "url": "https://www.crazygames.com/"
-    },
-    {
-      "id": "itch",
-      "title": "itch.io",
-      "category": "external",
-      "type": "link",
-      "url": "https://itch.io/games"
-    },
-    {
-      "id": "y8",
-      "title": "Y8 Games",
-      "category": "external",
-      "type": "link",
-      "url": "https://www.y8.com/"
     },
     {
       "id": "mini-math-1",
