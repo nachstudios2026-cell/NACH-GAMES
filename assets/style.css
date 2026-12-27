@@ -14,3 +14,7 @@
 /* Community discovery and game submissions */
 .discovery-panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;max-width:760px}.discovery-search{width:100%;height:48px}.discovery-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.secondary-action{background:#292832;color:var(--text);border:1px solid var(--line)}.discovery-hint{font-size:10px;line-height:1.9;color:var(--muted);margin:13px 0 0}.community-submit{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:20px;padding:23px;border:1px solid #62532a;border-radius:15px;background:radial-gradient(ellipse at 5% 50%,#55421b66,transparent 50%),var(--panel)}.community-submit h3{font-size:18px;margin:8px 0}.community-submit p{font-size:11px;line-height:1.9;color:var(--muted);max-width:580px;margin:0}.community-submit .primary-btn{white-space:nowrap;border:0;cursor:pointer}
 @media(max-width:600px){.community-submit{align-items:flex-start;flex-direction:column}.discovery-actions{flex-direction:column}.discovery-actions button{width:100%}}
+
+
+/* Official game cover art */
+.game-cover-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.game-cover-image[hidden],.cover-emoji[hidden]{display:none}
