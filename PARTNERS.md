@@ -49,3 +49,11 @@
 - No copying, hosting, monetization, exclusivity, or distribution rights without explicit permission or a license that clearly allows the intended use.
 - Default partnership position is non-exclusive; revenue shares and payment terms require a separate written agreement before monetization.
 - Prospective networks: GamePix publisher program and GameFlare publisher program. These are targets for inquiry only; no partnership is currently confirmed.
+
+
+## Priority outreach targets
+
+1. **GamePix Publisher Affiliate Program** — supports direct embedding, JSON API, and white-label portals; ask about publisher eligibility, attribution display, approved territories, ad setup, revenue share, and whether a new portal can join before it has substantial traffic. Official page: https://partners.gamepix.com/publishers
+2. **GameFlare Publisher Program** — offers revenue share but says publisher share is only for established websites with quality game traffic. Its terms say only pages with an official Embed button may be iframed, game files must not be run from the publisher's own server, and monetization of uploaded games requires the uploader to be at least 18. Treat this as a later-stage target; do not create a monetization account if age requirements are not met. Official page: https://distribution.gameflare.com/publishers/ and terms: https://www.gameflare.com/terms-of-service/
+
+No outreach has been sent and no partnership is confirmed. All first contact must ask for terms; no account setup, SDK integration, ad activation, or acceptance of contract terms without the owner's explicit review and approval.
