@@ -19,7 +19,7 @@
         try{
           const embed=new URL(g.embedUrl), page=new URL(g.url||g.embedUrl);
           if(embed.protocol!=="https:"||page.protocol!=="https:"||games.some(x=>x.id===g.id)) return;
-          games.push({id:String(g.id).replace(/[^a-z0-9_-]/gi,"").slice(0,40),title:String(g.title).slice(0,70),category:["puzzle","arcade","action"].includes(g.category)?g.category:"external",tag:"مستضافة",emoji:"🎮",cover:"external",description:String(g.description||"لعبة خارجية قابلة للتضمين.").slice(0,180),type:"embed",site:String(g.site).slice(0,60),url:page.href,embedUrl:embed.href});
+          games.push({id:String(g.id).replace(/[^a-z0-9_-]/gi,"").slice(0,40),title:String(g.title).slice(0,70),category:["puzzle","arcade","action","survival"].includes(g.category)?g.category:"external",tag:String(g.tag||"مستضافة").slice(0,30),emoji:"🎮",cover:"external",description:String(g.description||"لعبة خارجية قابلة للتضمين.").slice(0,180),type:"embed",site:String(g.site).slice(0,60),url:page.href,embedUrl:embed.href});
         }catch{}
       });
       render();
