@@ -1,0 +1,73 @@
+name: "اقتراح لعبة لـ NACH GAMES"
+description: "أرسل لعبة تملك حق مشاركتها أو تسمح رخصتها بإعادة الاستضافة."
+title: "[GAME] "
+labels: ["game-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        شكراً لمشاركة لعبتك! لن تظهر اللعبة للعامة تلقائياً. سيقوم فريق NACH بمراجعة الرابط والرخصة والأمان والتوافق مع الهاتف قبل النشر.
+  - type: input
+    id: game_name
+    attributes:
+      label: اسم اللعبة
+      placeholder: اسم اللعبة
+    validations:
+      required: true
+  - type: input
+    id: creator
+    attributes:
+      label: اسم المطور أو صاحب اللعبة
+    validations:
+      required: true
+  - type: input
+    id: demo_url
+    attributes:
+      label: رابط تجربة اللعبة
+      description: رابط HTTPS يعمل في المتصفح.
+      placeholder: https://...
+    validations:
+      required: true
+  - type: input
+    id: embed_url
+    attributes:
+      label: رابط التضمين الرسمي (إن وجد)
+      description: رابط iframe المخصص للعبة، وليس الصفحة الرئيسية للموقع.
+      placeholder: https://...
+    validations:
+      required: false
+  - type: dropdown
+    id: submission_type
+    attributes:
+      label: ماذا تقدم؟
+      options:
+        - أنا مطور اللعبة وأملك حقوقها
+        - لعبة مفتوحة المصدر تسمح رخصتها بإعادة النشر
+        - رابط تضمين رسمي يسمح به صاحب اللعبة
+        - لست متأكداً من الحقوق
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: رابط الرخصة أو إذن صاحب الحقوق
+      description: مثال MIT أو GPL أو صفحة إذن مكتوبة. إذا لم يوجد، اكتب "غير متوفر".
+      placeholder: https://...
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: وصف اللعبة وطريقة اللعب
+      description: اذكر النوع، التحكم، وهل تعمل على الهاتف.
+    validations:
+      required: true
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: تأكيد الحقوق
+      options:
+        - label: أؤكد أنني أملك حق مشاركة هذه اللعبة أو أن الرخصة/الإذن يسمح بإعادة استضافتها أو تضمينها.
+          required: true
+        - label: أفهم أن إرسال اللعبة لا يعني قبولها أو نشرها تلقائياً، وأن NACH قد يرفض الملفات أو الروابط غير الآمنة.
+          required: true
