@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "instructions": "أضف الألعاب المسموح بتضمينها فقط. embedUrl هو رابط صفحة اللعبة المخصصة للتضمين وليس بالضرورة رابط صفحة اللعبة العادية.",
   "games": [
     {
@@ -13,7 +13,8 @@
       "embedUrl": "https://cptnope.github.io/Survival-Game/",
       "url": "https://cptnope.github.io/Survival-Game/",
       "sameOrigin": true,
-      "creditHtml": "<div class=\"embed-note\">اللعبة الأصلية: <strong>The Wilds</strong> · © 2025 Survival Game · المطور: Jeremy Anderson Tech · <a href=\"https://github.com/CptNope/Survival-Game\" target=\"_blank\" rel=\"noopener noreferrer\">المصدر والرخصة MIT</a> · <a href=\"https://cptnope.github.io/Survival-Game/\" target=\"_blank\" rel=\"noopener noreferrer\">النسخة الأصلية</a></div>"
+      "creditHtml": "<div class=\"embed-note\">اللعبة الأصلية: <strong>The Wilds</strong> · © 2025 Survival Game · المطور: Jeremy Anderson Tech · <a href=\"https://github.com/CptNope/Survival-Game\" target=\"_blank\" rel=\"noopener noreferrer\">المصدر والرخصة MIT</a> · <a href=\"https://cptnope.github.io/Survival-Game/\" target=\"_blank\" rel=\"noopener noreferrer\">النسخة الأصلية</a></div>",
+      "image": "https://raw.githubusercontent.com/CptNope/Survival-Game/main/icons/the-wilds-social.jpg"
     }
   ]
 }
