@@ -1,0 +1,72 @@
+name: "طلب شراكة مع NACH GAMES"
+description: "للمطورين والاستوديوهات وشبكات توزيع الألعاب الراغبين في تعاون رسمي."
+title: "[PARTNERSHIP] "
+labels: ["partnership-inquiry"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        شكراً لاهتمامك بالشراكة مع NACH GAMES. هذا النموذج لبدء النقاش فقط ولا ينشئ اتفاقاً أو يمنح أي حقوق تلقائياً.
+  - type: dropdown
+    id: partner_type
+    attributes:
+      label: نوع الجهة
+      options:
+        - مطور مستقل
+        - استوديو ألعاب
+        - شبكة توزيع ألعاب
+        - ناشر أو منصة ألعاب
+        - جهة أخرى
+    validations:
+      required: true
+  - type: input
+    id: contact_name
+    attributes:
+      label: الاسم أو اسم الاستوديو
+    validations:
+      required: true
+  - type: input
+    id: contact_email
+    attributes:
+      label: بريد التواصل المهني
+    validations:
+      required: true
+  - type: input
+    id: website
+    attributes:
+      label: الموقع الرسمي
+      placeholder: https://...
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: وصف مقترح الشراكة
+      description: اشرح نوع التعاون والألعاب والمنطقة والجمهور المستهدف.
+    validations:
+      required: true
+  - type: input
+    id: catalog
+    attributes:
+      label: رابط كتالوج الألعاب أو نماذج الأعمال
+      placeholder: https://...
+    validations:
+      required: false
+  - type: dropdown
+    id: rights
+    attributes:
+      label: وضع حقوق الألعاب
+      options:
+        - أملك الحقوق أو أمثل أصحابها
+        - لدي تفويض توزيع مكتوب
+        - أقدم تضميناً رسمياً مسموحاً به
+        - أحتاج مناقشة الترخيص
+    validations:
+      required: true
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: الإقرار
+      options:
+        - label: أفهم أن هذا مجرد استفسار أولي، ولا يصبح اتفاقاً ملزماً إلا بعد مراجعة الطرفين وموافقتهما كتابةً.
+          required: true
