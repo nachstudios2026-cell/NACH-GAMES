@@ -34,7 +34,8 @@
     $("#emptyState").hidden=list.length>0;
   }
   function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove("show"),2200)}
-  grid.addEventListener("error",e=>{if(e.target.matches(".game-cover-image")){e.target.hidden=true;const fallback=e.target.nextElementSibling;if(fallback)fallback.hidden=false}},true);\n  grid.addEventListener("click",e=>{const fav=e.target.closest("[data-fav]");if(fav){const id=fav.dataset.fav;favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];saveFavs();render();return}const play=e.target.closest("[data-play]");if(play)launch(play.dataset.play)});
+  grid.addEventListener("error",e=>{if(e.target.matches(".game-cover-image")){e.target.hidden=true;const fallback=e.target.nextElementSibling;if(fallback)fallback.hidden=false}},true);
+  grid.addEventListener("click",e=>{const fav=e.target.closest("[data-fav]");if(fav){const id=fav.dataset.fav;favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];saveFavs();render();return}const play=e.target.closest("[data-play]");if(play)launch(play.dataset.play)});
   $("#filters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;filter=b.dataset.filter;$("#filters").querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render()});
   $("#searchInput").addEventListener("input",e=>{query=e.target.value;render()});
   const sourceSearch=$("#sourceSearch");
