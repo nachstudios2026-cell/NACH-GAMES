@@ -8,9 +8,6 @@
     {id:"reaction",title:"سرعة الاستجابة",category:"action",tag:"تحدي",emoji:"⚡",cover:"reaction",description:"اختبر سرعة رد فعلك. اضغط فور تحوّل الشاشة إلى اللون الأخضر!",type:"local"},
     {id:"2048",title:"2048",category:"puzzle",tag:"ألغاز",emoji:"🔢",cover:"2048",description:"ادمج الأرقام المتشابهة واصل إلى 2048. استخدم الأسهم أو اسحب على الهاتف.",type:"local"},
     {id:"penalty",title:"ركلة الجزاء",category:"arcade",tag:"رياضة",emoji:"⚽",cover:"penalty",description:"اختر زاوية التسديد وحاول تسجيل أكبر عدد من الأهداف.",type:"local"},
-    {id:"crazy",title:"CrazyGames",category:"external",tag:"خارجي",emoji:"🎮",cover:"external",description:"اكتشف آلاف ألعاب المتصفح على الموقع الرسمي.",type:"external",url:"https://www.crazygames.com/"},
-    {id:"itch",title:"ألعاب itch.io",category:"external",tag:"مستقلة",emoji:"🕹️",cover:"external",description:"اكتشف تجارب وألعاباً مستقلة من مطورين حول العالم.",type:"external",url:"https://itch.io/games"},
-    {id:"y8",title:"Y8 Games",category:"external",tag:"خارجي",emoji:"🏆",cover:"external",description:"مكتبة ألعاب متصفح متنوعة على الموقع الرسمي.",type:"external",url:"https://www.y8.com/"}
   ];
   let filter="all", query="", favorites=loadFavs(), activeGame=null, cleanup=null;
 
