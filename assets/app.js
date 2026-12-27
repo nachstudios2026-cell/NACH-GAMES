@@ -13,6 +13,74 @@
     {id:"y8",title:"Y8 Games",category:"external",tag:"خارجي",emoji:"🏆",cover:"external",description:"مكتبة ألعاب متصفح متنوعة على الموقع الرسمي.",type:"external",url:"https://www.y8.com/"}
   ];
   let filter="all", query="", favorites=loadFavs(), activeGame=null, cleanup=null;
+
+  const miniModes=[
+    {id:"math",name:"الحساب السريع",cat:"puzzle",desc:"حل مسائل حسابية قبل انتهاء الجولة."},
+    {id:"memory",name:"ذاكرة الرموز",cat:"puzzle",desc:"تذكر تسلسل الرموز واختر الرمز الصحيح."},
+    {id:"color",name:"تحدي الألوان",cat:"action",desc:"اختر اللون المطلوب ولا تنخدع بالكلمات."},
+    {id:"order",name:"ترتيب الأرقام",cat:"puzzle",desc:"اختر الرقم الأكبر أو الأصغر حسب المطلوب."},
+    {id:"word",name:"الكلمة المختلطة",cat:"puzzle",desc:"اكتشف الكلمة الصحيحة من الحروف."},
+    {id:"direction",name:"اتجاه السهم",cat:"action",desc:"حدد اتجاه السهم بسرعة ودقة."},
+    {id:"odd",name:"اكتشف المختلف",cat:"puzzle",desc:"اعثر على الرمز المختلف بين الخيارات."},
+    {id:"guess",name:"خمن الرقم",cat:"puzzle",desc:"استنتج الرقم المخفي من التلميحات."},
+    {id:"pattern",name:"أكمل النمط",cat:"puzzle",desc:"اكتشف الرمز التالي في النمط."},
+    {id:"reaction",name:"اختبار التركيز",cat:"arcade",desc:"اختبر انتباهك واختر الإجابة الصحيحة."}
+  ];
+  function addMiniGames(){
+    miniModes.forEach(mode=>{for(let level=1;level<=10;level++){
+      const id="mini-"+mode.id+"-"+level;
+      games.push({id,title:mode.name+" "+String(level).padStart(2,"0"),category:mode.cat,tag:"مستوى "+level,emoji:["🧩","⚡","🎯","🧠"][level%4],cover:mode.id==="memory"?"memory":mode.cat==="action"?"reaction":"2048",description:mode.desc+" — المستوى "+level+".",type:"local",miniMode:mode.id,miniLevel:level});
+    }});
+  }
+  function startMini(game){
+    if(!game)return;
+    const mode=game.miniMode,level=game.miniLevel;
+    let score=0,round=0,locked=false,correctAnswer=null;
+    stage.innerHTML='<div class="mini-game"><div class="mini-status" id="miniStatus">الجولة 1 / 10 · النقاط: 0</div><h3 id="miniQuestion" class="mini-question"></h3><div id="miniChoices" class="mini-choices"></div><p id="miniFeedback" class="game-message">اختر الإجابة الصحيحة</p></div>';
+    const status=$("#miniStatus"),question=$("#miniQuestion"),choices=$("#miniChoices"),feedback=$("#miniFeedback");
+    const shuffle=a=>a.sort(()=>Math.random()-.5);
+    const pick=a=>a[Math.floor(Math.random()*a.length)];
+    function makeQuestion(){
+      let prompt="",answer="",opts=[];
+      if(mode==="math"){
+        const a=1+Math.floor(Math.random()*(8+level*5)),b=1+Math.floor(Math.random()*(8+level*4)),op=level>4?pick(["+","-","×"]):pick(["+","-"]);
+        answer=String(op==="+"?a+b:op==="-"?Math.abs(a-b):a*b);prompt="كم يساوي "+a+" "+op+" "+b+"؟";
+        opts=[answer,...Array.from({length:3},()=>String(Math.max(0,Number(answer)+Math.floor(Math.random()*11)-5)))];
+      }else if(mode==="memory"){
+        const icons=["🍎","🚀","🎮","⭐","🐱","⚽","🍉","👾","🌙","🔥"],n=Math.min(3+Math.floor(level/2),8),seq=Array.from({length:n},()=>pick(icons));answer=seq[seq.length-1];prompt="تذكر التسلسل: "+seq.join("  ")+"  ثم اختر الرمز الأخير.";opts=[answer,...Array.from({length:3},()=>pick(icons))];
+      }else if(mode==="color"){
+        const colors=[["أحمر","#ef4444"],["أزرق","#3b82f6"],["أخضر","#22c55e"],["أصفر","#eab308"]],target=pick(colors);answer=target[0];const misleading=pick(colors.filter(c=>c!==target));prompt="اختر اللون: "+target[0];opts=shuffle([target[0],...colors.filter(c=>c!==target[0]).slice(0,3).map(c=>c[0])]);question.dataset.color=target[1];
+      }else if(mode==="order"){
+        const nums=Array.from({length:4},()=>1+Math.floor(Math.random()*((level+2)*10)));answer=String(level%2?Math.max(...nums):Math.min(...nums));prompt=level%2?"اختر أكبر رقم":"اختر أصغر رقم";opts=nums.map(String);
+      }else if(mode==="word"){
+        const words=["قمر","نجم","برمجة","لعبة","هاتف","حاسوب","سرعة","ذاكرة","مغامرة","تحدي","فضاء","كوكب"],word=pick(words);answer=word;const chars=word.split("");if(chars.length>2)chars.reverse();prompt="ما الكلمة المقصودة من الحروف: "+chars.join(" · ")+" ؟";opts=[answer,...Array.from({length:3},()=>pick(words))];
+      }else if(mode==="direction"){
+        const dirs=[["⬆️","أعلى"],["⬇️","أسفل"],["⬅️","يسار"],["➡️","يمين"]],d=pick(dirs);answer=d[1];prompt="إلى أي اتجاه يشير السهم؟ "+d[0];opts=dirs.map(x=>x[1]);
+      }else if(mode==="odd"){
+        const sets=[["🍎","🍎","🍎","🍋"],["🚗","🚗","🚕","🚗"],["⭐","🌙","⭐","⭐"],["🐶","🐶","🐱","🐶"]],set=pick(sets),odd=set.find(x=>set.filter(y=>y===x).length===1);answer=odd;prompt="اختر الرمز المختلف";opts=shuffle(set);
+      }else if(mode==="guess"){
+        const n=1+Math.floor(Math.random()*(10+level*5));answer=String(n);prompt="الرقم المخفي "+(n%2?"فردي":"زوجي")+"، "+(n>Math.floor((10+level*5)/2)?"أكبر من المنتصف":"أصغر أو يساوي المنتصف")+". اختر الرقم.";opts=shuffle([n,n+1,n-1,Math.max(1,n+2)].map(String));
+      }else if(mode==="pattern"){
+        const patterns=[["🔴","🔵"],["⭐","🌙"],["🟩","🟨"],["🐱","🐶"]],p=pick(patterns),seq=Array.from({length:4+level%3},(_,i)=>p[i%2]);answer=p[seq.length%2];prompt="أكمل النمط: "+seq.join(" ")+" ؟";opts=[answer,p[1-seq.length%2],pick(["🍎","🚀"]),pick(["⚽","🎮"])];
+      }else{
+        const a=1+Math.floor(Math.random()*9),b=1+Math.floor(Math.random()*9);answer=String(a+b);prompt="اختبار التركيز: "+a+" + "+b+" = ؟";opts=[answer,String(a+b+1),String(Math.max(0,a+b-1)),String(a+b+2)];
+      }
+      opts=shuffle([...new Set(opts)]);while(opts.length<4)opts.push(String(Math.floor(Math.random()*20)+1));return {prompt,answer,opts:opts.slice(0,4)};
+    }
+    function next(){
+      locked=false;
+      if(round>=10){question.textContent="انتهى التحدي!";choices.innerHTML='<button class="play-btn" id="miniAgain">العب مجدداً ↻</button>';feedback.textContent="نتيجتك: "+score+" من 10 🏆";$("#miniAgain").onclick=()=>startMini(game);return}
+      const q=makeQuestion();correctAnswer=q.answer;question.textContent=q.prompt;status.textContent="الجولة "+(round+1)+" / 10 · النقاط: "+score;feedback.textContent="اختر الإجابة الصحيحة";choices.innerHTML=q.opts.map((v,i)=>'<button class="mini-choice" data-choice="'+escapeHTML(v)+'">'+escapeHTML(v)+'</button>').join("");
+    }
+    choices.addEventListener("click",e=>{
+      const b=e.target.closest("[data-choice]");if(!b||locked)return;locked=true;round++;
+      const ok=b.dataset.choice===correctAnswer;if(ok){score++;feedback.textContent="إجابة صحيحة! أحسنت ✓"}else feedback.textContent="ليست صحيحة. الإجابة: "+correctAnswer;
+      status.textContent="الجولة "+round+" / 10 · النقاط: "+score;
+      choices.querySelectorAll("button").forEach(x=>{x.disabled=true;if(x.dataset.choice===correctAnswer)x.classList.add("mini-correct")});
+      setTimeout(next,650);
+    });
+    next();
+  }
   function loadHostedGames(){
     fetch("games/hosted.json").then(r=>{if(!r.ok)throw new Error("catalog");return r.json()}).then(data=>{
       (data.games||[]).forEach(g=>{
@@ -48,7 +116,8 @@
   $("#restartGame").addEventListener("click",()=>{if(activeGame)startGame(activeGame.id)});
   function launch(id){const game=games.find(g=>g.id===id);if(!game)return;if(game.type==="external"){window.open(game.url,"_blank","noopener,noreferrer");return}if(game.type==="embed"){openModal(game);stage.innerHTML='<div class="embed-shell"><div class="embed-note">اللعبة مقدمة من '+escapeHTML(game.site)+' — إذا لم تظهر، فقد يمنع الموقع تشغيلها داخل صفحات أخرى.</div><iframe class="hosted-game-frame" src="'+escapeHTML(game.embedUrl)+'" title="'+escapeHTML(game.title)+'" sandbox="allow-scripts allow-forms allow-pointer-lock allow-popups" allow="fullscreen; gamepad; autoplay" allowfullscreen referrerpolicy="no-referrer"></iframe><a class="embed-fallback" href="'+escapeHTML(game.url)+'" target="_blank" rel="noopener noreferrer">فتح اللعبة على موقعها الأصلي ↗</a></div>';return}openModal(game);startGame(id)}
   function message(text){const p=document.createElement("p");p.className="game-message";p.textContent=text;stage.append(p)}
-  function startGame(id){if(cleanup){cleanup();cleanup=null}stage.innerHTML="";if(id==="xo")startXO();if(id==="memory")startMemory();if(id==="reaction")startReaction();if(id==="2048")start2048();if(id==="penalty")startPenalty()}
+  function startGame(id){
+    if(id.startsWith("mini-")){startMini(games.find(g=>g.id===id));return}if(cleanup){cleanup();cleanup=null}stage.innerHTML="";if(id==="xo")startXO();if(id==="memory")startMemory();if(id==="reaction")startReaction();if(id==="2048")start2048();if(id==="penalty")startPenalty()}
   function startXO(){
     let board=Array(9).fill(""),turn="X",done=false;stage.innerHTML='<div><div class="xo-board" id="xoBoard"></div><p class="game-message" id="xoMsg">دور اللاعب X</p></div>';const b=$("#xoBoard"),m=$("#xoMsg");
     function draw(){b.innerHTML=board.map((v,i)=>`<button class="xo-cell ${v==="O"?"o":""}" data-i="${i}">${v}</button>`).join("")}
@@ -76,6 +145,7 @@
   function startPenalty(){
     let goals=0,shots=0;stage.innerHTML='<div style="text-align:center"><p class="game-message" id="penStats">الأهداف: 0 / 0</p><div class="penalty-area"><span class="goalkeeper" id="keeper">🧤</span><span class="ball" id="ball">⚽</span></div><p class="game-message">اختر جهة التسديد</p><div class="kick-options"><button data-dir="left">يسار</button><button data-dir="center">الوسط</button><button data-dir="right">يمين</button></div><p class="game-message" id="penMsg">هل تستطيع خداع الحارس؟</p></div>';const keeper=$("#keeper"),ball=$("#ball"),stats=$("#penStats"),msg=$("#penMsg");stage.querySelectorAll("[data-dir]").forEach(btn=>btn.addEventListener("click",()=>{if(shots>=10)return;shots++;const dir=btn.dataset.dir,save=["left","center","right"][Math.floor(Math.random()*3)];keeper.textContent=save===dir?"🧤":"🙆";ball.style.transform=`translate(${dir==="left"?"-105px":dir==="right"?"105px":"0"},-135px)`;if(save!==dir){goals++;msg.textContent="هدف رائع! ⚽"}else msg.textContent="تصدى الحارس! جرّب مجدداً.";stats.textContent=`الأهداف: ${goals} / ${shots}`;if(shots===10)msg.textContent+=` انتهى التحدي! نتيجتك ${goals}/10.`;setTimeout(()=>{ball.style.transform="";keeper.textContent="🧤"},550)}));
   }
+  addMiniGames();
   render();
   loadHostedGames();
 })();
