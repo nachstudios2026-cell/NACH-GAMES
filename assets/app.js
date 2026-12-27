@@ -36,6 +36,10 @@
   grid.addEventListener("click",e=>{const fav=e.target.closest("[data-fav]");if(fav){const id=fav.dataset.fav;favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];saveFavs();render();return}const play=e.target.closest("[data-play]");if(play)launch(play.dataset.play)});
   $("#filters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;filter=b.dataset.filter;$("#filters").querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render()});
   $("#searchInput").addEventListener("input",e=>{query=e.target.value;render()});
+  const sourceSearch=$("#sourceSearch");
+  $("#searchItch").addEventListener("click",()=>{const q=sourceSearch.value.trim();const url="https://itch.io/games/html5/free"+(q?"?q="+encodeURIComponent(q):"");window.open(url,"_blank","noopener,noreferrer")});
+  $("#searchGitHub").addEventListener("click",()=>{const q=sourceSearch.value.trim();const query=(q?q+" ":"")+"topic:html5-games";window.open("https://github.com/search?q="+encodeURIComponent(query)+"&type=repositories","_blank","noopener,noreferrer")});
+
   $("#favoritesShortcut").addEventListener("click",()=>{filter="favorites";$("#filters").querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter===filter));$("#games").scrollIntoView({behavior:"smooth"});render()});
   $("#menuBtn").addEventListener("click",()=>$(".main-nav").classList.toggle("show"));
   $(".main-nav").addEventListener("click",()=>$(".main-nav").classList.remove("show"));
