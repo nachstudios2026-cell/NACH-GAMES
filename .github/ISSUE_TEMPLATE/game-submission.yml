@@ -29,6 +29,14 @@ body:
     validations:
       required: true
   - type: input
+    id: source_url
+    attributes:
+      label: رابط ملفات اللعبة أو مستودع المصدر
+      description: رابط GitHub أو ZIP أو صفحة تنزيل رسمية لملفات HTML5، إن كانت لديك.
+      placeholder: https://...
+    validations:
+      required: false
+  - type: input
     id: embed_url
     attributes:
       label: رابط التضمين الرسمي (إن وجد)
