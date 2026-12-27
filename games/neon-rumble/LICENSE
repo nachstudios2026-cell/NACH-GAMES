@@ -1,0 +1,13 @@
+# NEON RUMBLE — NACH GAMES integration review
+
+- Original title: **NEON RUMBLE** (unchanged).
+- Original project repository: https://github.com/hao035414-cmyk/neon-rumble
+- Original playable build: https://hao035414-cmyk.github.io/neon-rumble/
+- Copyright notice in upstream MIT license: **Copyright (c) 2026 koma**.
+- Repository/maintainer account: **hao035414-cmyk**.
+- License: MIT. The upstream LICENSE is reproduced unchanged in this folder.
+- The upstream project contains six fighters, five stages, CPU play and local two-player play.
+- NACH GAMES touch overlay is an original integration addition; it sends keyboard-equivalent events to the original input system. It does not replace or rename the original game.
+- The upstream README documents keyboard controls, not touch controls. The touch overlay therefore requires runtime testing on Android and desktop before approval.
+- No iframe from the external host is used. The game files are staged under this repository and loaded in a same-origin sandboxed iframe; this avoids depending on third-party frame headers.
+- Do not merge to `main` or deploy until the game is tested on Android, desktop, both modes, and the credit/license display is checked.
