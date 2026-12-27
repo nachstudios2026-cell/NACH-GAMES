@@ -3,11 +3,11 @@
   const $ = (s, root=document) => root.querySelector(s);
   const grid = $("#gamesGrid"), modal = $("#gameModal"), stage = $("#gameStage");
   const games = [
-    {id:"xo",title:"إكس أو",category:"puzzle",tag:"ذكاء",emoji:"⭕",cover:"xo",description:"تحدَّ صديقك في لعبة XO الكلاسيكية. من ينجح في تكوين ثلاثة رموز؟",type:"local"},
-    {id:"memory",title:"اختبار الذاكرة",category:"puzzle",tag:"تركيز",emoji:"🧠",cover:"memory",description:"اقلب البطاقات واعثر على الأزواج المتطابقة بأقل عدد من المحاولات.",type:"local"},
-    {id:"reaction",title:"سرعة الاستجابة",category:"action",tag:"تحدي",emoji:"⚡",cover:"reaction",description:"اختبر سرعة رد فعلك. اضغط فور تحوّل الشاشة إلى اللون الأخضر!",type:"local"},
-    {id:"2048",title:"2048",category:"puzzle",tag:"ألغاز",emoji:"🔢",cover:"2048",description:"ادمج الأرقام المتشابهة واصل إلى 2048. استخدم الأسهم أو اسحب على الهاتف.",type:"local"},
-    {id:"penalty",title:"ركلة الجزاء",category:"arcade",tag:"رياضة",emoji:"⚽",cover:"penalty",description:"اختر زاوية التسديد وحاول تسجيل أكبر عدد من الأهداف.",type:"local"},
+    {id:"xo",title:"إكس أو",category:"puzzle",tag:"ذكاء",emoji:"⭕",cover:"xo",image:"assets/game-covers/xo.webp",description:"تحدَّ صديقك في لعبة XO الكلاسيكية. من ينجح في تكوين ثلاثة رموز؟",type:"local"},
+    {id:"memory",title:"اختبار الذاكرة",category:"puzzle",tag:"تركيز",emoji:"🧠",cover:"memory",image:"assets/game-covers/memory.webp",description:"اقلب البطاقات واعثر على الأزواج المتطابقة بأقل عدد من المحاولات.",type:"local"},
+    {id:"reaction",title:"سرعة الاستجابة",category:"action",tag:"تحدي",emoji:"⚡",cover:"reaction",image:"assets/game-covers/reaction.webp",description:"اختبر سرعة رد فعلك. اضغط فور تحوّل الشاشة إلى اللون الأخضر!",type:"local"},
+    {id:"2048",title:"2048",category:"puzzle",tag:"ألغاز",emoji:"🔢",cover:"2048",image:"assets/game-covers/2048.webp",description:"ادمج الأرقام المتشابهة واصل إلى 2048. استخدم الأسهم أو اسحب على الهاتف.",type:"local"},
+    {id:"penalty",title:"ركلة الجزاء",category:"arcade",tag:"رياضة",emoji:"⚽",cover:"penalty",image:"assets/game-covers/penalty.webp",description:"اختر زاوية التسديد وحاول تسجيل أكبر عدد من الأهداف.",type:"local"},
     {id:"neon-rumble",title:"NEON RUMBLE",category:"action",tag:"قتال 2D",emoji:"🥊",cover:"external",image:"https://raw.githubusercontent.com/hao035414-cmyk/neon-rumble/main/docs/screenshot.png",description:"قاتل بست شخصيات مختلفة في خمسة ميادين. واجه الكمبيوتر أو العب مع صديق محلياً، مع أزرار لمس للهاتف.",type:"embed",site:"koma / hao035414-cmyk",embedUrl:"games/neon-rumble/index.html",url:"https://hao035414-cmyk.github.io/neon-rumble/",sameOrigin:true,creditHtml:"<div class=\"embed-note\">الاسم الأصلي: <strong>NEON RUMBLE</strong> · © 2026 koma · مستودع المشروع: hao035414-cmyk. <a href=\"https://github.com/hao035414-cmyk/neon-rumble\" target=\"_blank\" rel=\"noopener noreferrer\">المصدر والرخصة MIT</a> · <a href=\"https://hao035414-cmyk.github.io/neon-rumble/\" target=\"_blank\" rel=\"noopener noreferrer\">النسخة الأصلية</a></div>"},
   ];
   let filter="all", query="", favorites=loadFavs(), activeGame=null, cleanup=null;
